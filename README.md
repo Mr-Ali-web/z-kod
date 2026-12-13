@@ -12,7 +12,7 @@ har bobda test va amaliy topshiriq.
 - `index.html`, `assets/` — kitobni o'qiydigan sayt: mundarija, tun/kunduz,
   test savollari, XP va daraja, offline o'qish
 - `profil.html` — profil sahifasi (Supabase bilan sinxronlash ixtiyoriy)
-- `exportlar/z-kod.pdf` — kitobning tayyor PDF nusxasi (107 sahifa)
+- `exportlar/z-kod.pdf` — kitobning tayyor PDF nusxasi (108 sahifa)
 - `kunliklar/` — har kuni avtomatik qo'shiladigan kichik loyihalar
 
 ## Yasash va tekshirish

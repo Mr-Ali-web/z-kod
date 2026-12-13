@@ -376,6 +376,7 @@ def parse(md):
         i += 1
 
     parni_yop()
+    royxatni_yop(royxat)
     return bloklar
 
 
@@ -704,7 +705,7 @@ def chiz(d, bloklar, x0=CHAP, eni=ENI, ichki=False):
             ustun = max(len(s) for s in satrlar)
             kenglar = []
             for c in range(ustun):
-                eng = max(kenglik(''.join(m for m, _ in s[c]), 'F1', 9.5) if c < len(s) else 0 for s in satrlar)
+                eng = max(sum(kenglik(m, f, 9.5) for m, f in s[c]) if c < len(s) else 0 for s in satrlar)
                 kenglar.append(min(max(eng + 14, 60), eni * 0.5))
             jami = sum(kenglar)
             if jami > eni:

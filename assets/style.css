@@ -782,7 +782,7 @@ body {
     transform: translateX(-102%);
     transition: transform var(--motion);
     overflow-y: auto;
-    padding: var(--s5) var(--s4);
+    padding: 76px var(--s4) var(--s6);
   }
   .rail--ochiq { transform: translateX(0); }
   .rail__ichi { position: static; max-height: none; padding: 0; overflow: visible; }
