@@ -201,7 +201,8 @@
         h += '<li><a class="bob__karta' + (tayyor ? ' bob__karta--tayyor' : '') + '" href="#/bob/' + id + '">' +
           '<span class="bob__raqam">' + pad(b.tartib) + '</span>' +
           '<span class="bob__nomi">' + esc(b.nom) +
-          '<span class="bob__vaqt">' + b.vaqt + ' daqiqa o\'qish · ' + b.test.length + ' savol</span></span>' +
+          '<span class="bob__vaqt">' + b.tartib + '-bob · ' + b.vaqt + ' daqiqa o\'qish · ' +
+          b.test.length + ' savol</span></span>' +
           '<span class="bob__belgi">' + (tayyor ? '✓' : '→') + '</span></a></li>';
       });
       h += '</ol></section>';
