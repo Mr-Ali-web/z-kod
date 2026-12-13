@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e0c">
+<title>Z-KOD — 21-asr uchun dasturlash kitobi</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="sakrash" href="#main">Matnga o'tish</a>
+
+<div class="yuklanish" id="yuklanish" aria-hidden="true"><span></span></div>
+
+<header class="tepa">
+  <button class="tepa__menyu" id="menyuTugma" type="button" aria-expanded="false" aria-controls="rail">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>Mundarija</span>
+  </button>
+  <a class="brend" href="#/">Z<span>-</span>KOD</a>
+  <div class="tepa__ong">
+    <div class="daraja" id="daraja" role="status" aria-live="polite" aria-label="Daraja va tajriba">
+      <span class="daraja__level">L<span id="darajaLevel">1</span></span>
+      <span class="daraja__matn">
+        <span class="daraja__nom"><span class="daraja__raqam" id="xp">0</span> XP</span>
+        <span class="daraja__bar"><i id="darajaBar"></i></span>
+      </span>
+    </div>
+    <button class="mavzu" id="mavzuTugma" type="button" aria-label="Mavzuni almashtirish">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="parda" id="parda" hidden></div>
+
+<div class="qobiq">
+  <aside class="rail" id="rail" aria-label="Kitob mundarijasi">
+    <nav class="rail__ichi" id="railIchi"></nav>
+    <p class="rail__izoh" id="railIzoh"></p>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<div class="daraja-tantana" id="tantana" hidden>
+  <div class="daraja-tantana__kartochka" role="dialog" aria-modal="true" aria-labelledby="tantanaNom">
+    <p class="daraja-tantana__belgi" id="tantanaSon">2</p>
+    <p class="daraja-tantana__nom" id="tantanaNom">Yangi daraja!</p>
+    <p class="daraja-tantana__matn">O'qishda davom eting — har 60 XP yangi daraja.</p>
+    <button class="tugma tugma--asosiy" id="tantanaYopish" type="button">Davom etish</button>
+  </div>
+</div>
+
+<script src="matn.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
