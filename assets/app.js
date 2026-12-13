@@ -500,26 +500,6 @@
     });
   }
 
-  var yuklaPdf = document.getElementById('yuklaPdf');
-  if (yuklaPdf) {
-    yuklaPdf.addEventListener('click', function () {
-      yuklaPdf.disabled = true;
-      hujjatYasa().then(function (matn) {
-        var oyna = window.open('', '_blank');
-        if (!oyna) { alert('Brauzer yangi oynani blokladi. Ruxsat bering va qayta urinib ko\'ring.'); return; }
-        oyna.document.open();
-        oyna.document.write(matn);
-        oyna.document.close();
-        oyna.focus();
-        setTimeout(function () { oyna.print(); }, 700);
-      }).catch(function (e) {
-        alert('PDF tayyorlashda xato: ' + e.message);
-      }).finally(function () {
-        yuklaPdf.disabled = false;
-      });
-    });
-  }
-
   /* ---------------- start ---------------- */
   railChiz();
   xpYangila();
