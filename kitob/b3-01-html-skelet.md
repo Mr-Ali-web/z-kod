@@ -26,6 +26,8 @@ Brauzer `<p>` ni ekranga chiqarmaydi. U shuni tushunadi: "buni alohida paragraf 
 
 ## Eng kichik ishlaydigan sahifa
 
+:::rasm assets/rasm/html-skelet.jpg | HTML — ko'rinadigan narsa emas, ko'rinishning chizmasi.
+
 ```html
 <!DOCTYPE html>
 <html lang="uz">

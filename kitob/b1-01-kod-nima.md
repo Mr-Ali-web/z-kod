@@ -18,6 +18,8 @@ Bu kitobning vazifasi — sehrni ochish. Besh bo'limdan keyin siz o'sha qarorlar
 
 ## Ekran ortida nima bor?
 
+:::rasm assets/rasm/kod-mashina.jpg | Kompyuter "aqlli" emas — u faqat juda tez va juda aniq.
+
 Kompyuter — bu juda tez va juda ahmoq mashina. U "yaxshi video" nima ekanini bilmaydi. U "chiroyli" yoki "zerikarli" so'zlarini tushunmaydi.
 
 U faqat bitta narsani biladi: **buyruq**. Siz unga aniq, ketma-ket qadamlar berasiz, u esa ularni hech charchamasdan, xatosiz, soniyasiga milliardlab marta bajaradi.

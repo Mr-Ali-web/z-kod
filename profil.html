@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e0c">
+<title>Profil — Z-KOD</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="sakrash" href="#main">Matnga o'tish</a>
+
+<header class="tepa">
+  <a class="brend" href="index.html">Z<span>-</span>KOD</a>
+  <div class="tepa__ong">
+    <a class="tugma tugma--kichik" href="index.html">Kitobga qaytish</a>
+  </div>
+</header>
+
+<main id="main" class="profil" tabindex="-1">
+  <section class="qahramon">
+    <h1>Profil</h1>
+    <p class="kasb">XP va tugatilgan boblar shu yerda saqlanadi</p>
+    <p>Email manzilingizni yozing — pochtangizga 6 xonali kod keladi. Parol kerak emas.</p>
+  </section>
+
+  <section id="profilForma" class="karta">
+    <label class="maydon">
+      <span>Email</span>
+      <input id="email" type="email" autocomplete="email" placeholder="ism@example.com" required>
+    </label>
+    <button class="tugma tugma--asosiy" id="kodTugma" type="button">Kod yuborish</button>
+
+    <label class="maydon" id="kodMaydon" hidden>
+      <span>Pochtangizdan kelgan 6 xonali kod</span>
+      <input id="kod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    </label>
+    <button class="tugma" id="tasdiqTugma" type="button" hidden>Tasdiqlash</button>
+  </section>
+
+  <section id="profilHolat" class="karta" hidden>
+    <p><strong id="profilEmail"></strong></p>
+    <p>Daraja: <span id="profilDaraja">1</span> · <span id="profilXp">0</span> XP</p>
+    <p>Tugatilgan boblar: <span id="profilBoblar">0</span></p>
+    <button class="tugma tugma--asosiy" id="sinxronTugma" type="button">Hozir sinxronlash</button>
+    <button class="tugma" id="chiqishTugma" type="button">Chiqish</button>
+  </section>
+
+  <p id="xabar" class="profil-xabar" role="status" aria-live="polite"></p>
+</main>
+
+<script src="assets/baza-config.js"></script>
+<script src="assets/baza.js"></script>
+<script src="assets/profil.js"></script>
+</body>
+</html>

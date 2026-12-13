@@ -939,3 +939,111 @@ body {
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
   100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); }
 }
+
+/* --- profil sahifasi -------------------------------------- */
+.profil {
+  padding: var(--s7) var(--s5) var(--s8);
+  max-width: 680px;
+  margin-inline: auto;
+}
+.profil h1 {
+  font-size: var(--t-xl, 2rem);
+  letter-spacing: -0.03em;
+  margin: 0 0 var(--s2);
+}
+.profil .kasb { color: var(--muted); margin: 0 0 var(--s3); }
+.profil > p { color: var(--muted); line-height: 1.6; }
+
+.karta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: var(--s5);
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s5) 0;
+}
+.karta p { margin: 0; }
+
+.maydon { display: grid; gap: var(--s2); font-size: var(--t-s); color: var(--muted); }
+.maydon input {
+  font: inherit;
+  font-size: var(--t-s);
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r1);
+  padding: 12px var(--s4);
+}
+.maydon input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.tugma--kichik { min-height: 38px; padding: 0 var(--s4); font-size: var(--t-xs); }
+
+.profil-xabar { margin: var(--s4) 0 0; font-size: var(--t-s); color: var(--muted); min-height: 1.4em; }
+.profil-xabar--xato { color: #ff8f8f; }
+
+/* --- profil havolasi ------------------------------------- */
+.profil-tugma {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--r1);
+  color: var(--muted);
+}
+.profil-tugma svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.profil-tugma:hover { color: var(--text); border-color: var(--border-strong); }
+
+.rail__profil {
+  display: inline-block;
+  margin-top: var(--s4);
+  font-size: var(--t-xs);
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--border-strong);
+}
+.rail__profil:hover { color: var(--accent); }
+
+.tugma--kichik {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.tugma--kichik:hover { background: var(--surface); }
+
+@media (max-width: 560px) {
+  .profil-tugma { display: none; }
+}
+
+/* --- bob ichidagi rasm ----------------------------------- */
+.rasm {
+  margin: var(--s6) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  overflow: hidden;
+  background: var(--surface);
+}
+.rasm img { display: block; width: 100%; height: auto; }
+.rasm figcaption {
+  padding: var(--s3) var(--s4);
+  font-size: var(--t-xs);
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.rail__yukla { display: grid; gap: var(--s2); margin-top: var(--s5); }
+.rail__tugma {
+  font: inherit;
+  font-size: var(--t-xs);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r1);
+  padding: 10px var(--s3);
+  cursor: pointer;
+  text-align: left;
+}
+.rail__tugma:hover { border-color: var(--border-strong); }
+.rail__tugma:disabled { opacity: 0.6; cursor: progress; }
+
+.rail__tugma--havola { display: block; text-decoration: none; }

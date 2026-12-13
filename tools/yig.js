@@ -81,6 +81,22 @@ function bolimgaAylantir(matn) {
       continue;
     }
 
+    // rasm bloki: :::rasm yo'l.png | izoh
+    const rasm = trim.match(/^:::rasm\s+(\S+)(?:\s*\|\s*(.*))?$/);
+    if (rasm) {
+      hammasiniYop();
+      const yol = escapeHtml(rasm[1]);
+      const izohText = escapeHtml((rasm[2] || '').trim()).replace(/"/g, '&quot;');
+      const izoh = (rasm[2] || '').trim();
+      out.push(
+        '<figure class="rasm"><img src="' + yol + '" alt="' + izohText + '" loading="lazy" decoding="async">' +
+        (izoh ? '<figcaption>' + inline(izoh) + '</figcaption>' : '') +
+        '</figure>'
+      );
+      i++;
+      continue;
+    }
+
     // callout ochish
     const och = trim.match(/^:::([a-z]+)$/);
     if (och && CALLOUT[och[1]]) {

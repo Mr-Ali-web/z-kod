@@ -26,6 +26,9 @@
         <span class="daraja__bar"><i id="darajaBar"></i></span>
       </span>
     </div>
+    <a class="profil-tugma" href="profil.html" aria-label="Profil" title="Profil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+    </a>
     <button class="mavzu" id="mavzuTugma" type="button" aria-label="Mavzuni almashtirish">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
     </button>
@@ -36,6 +39,11 @@
 
 <div class="qobiq">
   <aside class="rail" id="rail" aria-label="Kitob mundarijasi">
+    <div class="rail__yukla">
+      <button class="rail__tugma" id="yuklaHtml" type="button">Kitobni yuklab olish</button>
+      <button class="rail__tugma" id="yuklaPdf" type="button">PDF qilib saqlash</button>
+      <a class="rail__tugma rail__tugma--havola" href="profil.html">Profil va sinxronlash</a>
+    </div>
     <nav class="rail__ichi" id="railIchi"></nav>
     <p class="rail__izoh" id="railIzoh"></p>
   </aside>
@@ -52,6 +60,8 @@
 </div>
 
 <script src="matn.js"></script>
+<script src="assets/baza-config.js"></script>
+<script src="assets/baza.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

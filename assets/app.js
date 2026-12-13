@@ -25,6 +25,7 @@
   }
   function saqla(h) {
     try { localStorage.setItem(KALIT, JSON.stringify(h)); } catch (e) {}
+    if (window.ZKOD && window.ZKOD.sinxronYubor) window.ZKOD.sinxronYubor(h);
   }
   var H = holat();
   if (!H.xp) H.xp = 0;
@@ -411,6 +412,111 @@
   function nolgaQaytar() {
     window.scrollTo(0, 0);
     progressYangila();
+  }
+
+  /* ---------------- yuklab olish ---------------- */
+  function xom(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function bobHujjati(b) {
+    var h = '<section class="bob" id="' + b.id + '">';
+    h += '<p class="bob__bolim">' + xom(b.bolimNomi) + ' · ' + b.tartib + '-bob</p>';
+    h += '<h2>' + xom(b.nom) + '</h2>' + b.html;
+    if (b.test && b.test.length) {
+      h += '<div class="test"><h3>Test</h3><ol>';
+      b.test.forEach(function (s) {
+        h += '<li>' + s.s + '<ul class="javoblar">';
+        (s.j || []).forEach(function (j, i) {
+          h += '<li>' + j + (i === s.t ? ' ✓' : '') + '</li>';
+        });
+        h += '</ul></li>';
+      });
+      h += '</ol></div>';
+    }
+    return h + '</section>';
+  }
+
+  function hujjatYasa() {
+    return fetch('assets/style.css')
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .catch(function () { return ''; })
+      .then(function (css) {
+        var ichki = KITOB.boblar.map(bobHujjati).join('');
+        var manbalar = [];
+        ichki.replace(/<img[^>]+src="([^"]+)"/g, function (_, yol) {
+          if (manbalar.indexOf(yol) < 0 && yol.indexOf('data:') !== 0) manbalar.push(yol);
+          return _;
+        });
+        var hujjat = '<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8">' +
+          '<title>Z-KOD — 21-asr uchun dasturlash kitobi</title><style>' + css +
+          'body{padding:0}.hujjat{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 4rem}' +
+          '.hujjat .bob{border-top:1px solid #ddd;padding-top:2rem;margin-top:2.5rem}' +
+          '.javoblar{color:var(--muted);font-size:.9em}' +
+          '</style></head><body><main class="hujjat"><h1>Z-KOD</h1>' +
+          '<p>21-asr uchun dasturlash kitobi · ' + KITOB.boblar.length + ' bob · ' + KITOB.bolimlar.length + ' bo\'lim</p>' +
+          ichki + '</main></body></html>';
+
+        return manbalar.reduce(function (zanjir, yol) {
+          return zanjir.then(function (matn) {
+            return fetch(yol).then(function (r) { return r.ok ? r.blob() : null; }).then(function (blob) {
+              if (!blob) return matn;
+              return new Promise(function (res) {
+                var fr = new FileReader();
+                fr.onload = function () { res(matn.split(yol).join(fr.result)); };
+                fr.onerror = function () { res(matn); };
+                fr.readAsDataURL(blob);
+              });
+            }).catch(function () { return matn; });
+          });
+        }, Promise.resolve(hujjat));
+      });
+  }
+
+  function faylgaSaqla(matn, nom) {
+    var blob = new Blob([matn], { type: 'text/html;charset=utf-8' });
+    var manzil = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = manzil;
+    a.download = nom;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(manzil); }, 4000);
+  }
+
+  var yuklaHtml = document.getElementById('yuklaHtml');
+  if (yuklaHtml) {
+    yuklaHtml.addEventListener('click', function () {
+      yuklaHtml.disabled = true;
+      hujjatYasa().then(function (matn) {
+        faylgaSaqla(matn, 'z-kod-kitob.html');
+      }).catch(function (e) {
+        alert('Yuklab olishda xato: ' + e.message);
+      }).finally(function () {
+        yuklaHtml.disabled = false;
+      });
+    });
+  }
+
+  var yuklaPdf = document.getElementById('yuklaPdf');
+  if (yuklaPdf) {
+    yuklaPdf.addEventListener('click', function () {
+      yuklaPdf.disabled = true;
+      hujjatYasa().then(function (matn) {
+        var oyna = window.open('', '_blank');
+        if (!oyna) { alert('Brauzer yangi oynani blokladi. Ruxsat bering va qayta urinib ko\'ring.'); return; }
+        oyna.document.open();
+        oyna.document.write(matn);
+        oyna.document.close();
+        oyna.focus();
+        setTimeout(function () { oyna.print(); }, 700);
+      }).catch(function (e) {
+        alert('PDF tayyorlashda xato: ' + e.message);
+      }).finally(function () {
+        yuklaPdf.disabled = false;
+      });
+    });
   }
 
   /* ---------------- start ---------------- */

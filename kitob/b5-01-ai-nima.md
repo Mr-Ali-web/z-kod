@@ -12,6 +12,8 @@ ChatGPT, Claude, Gemini — uchtasi ham bir xil printsipda ishlaydi. Agar shu pr
 
 ## Model — bu funksiya
 
+:::rasm assets/rasm/keyingi-soz.jpg | Model "javobni bilmaydi" — u keyingi so'zni bosqichma-bosqich taxmin qiladi.
+
 Dasturlashdagi funksiya: kirish beriladi, chiqish olinadi. Model ham shunday: **matn kiradi, matn chiqadi**.
 
 Farqi shundaki, uni siz yozmagansiz. Uni **misollardan** o'rgatishgan: milliardlab matn — kitoblar, saytlar, forumlar, kod. Model shu matnlarda qanday so'z qaysi so'zdan keyin kelishini statistika sifatida yodlab olgan.
