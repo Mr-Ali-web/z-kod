@@ -1,6 +1,6 @@
 # Z-KOD — 21-asr uchun dasturlash kitobi
 
-O'zbek tilida, Z avlodga mo'ljallangan dasturlash kitobi: 30 bob, 6 bo'lim,
+O'zbek tilida, Z avlodga mo'ljallangan dasturlash kitobi: 31 bob, 6 bo'lim,
 har bobda test va amaliy topshiriq.
 
 **O'qish:** https://mr-ali-web.github.io/z-kod/
@@ -8,11 +8,11 @@ har bobda test va amaliy topshiriq.
 
 ## Nima bor
 
-- `kitob/` — 30 bob markdown ko'rinishida (manba)
+- `kitob/` — 31 bob markdown ko'rinishida (manba)
 - `index.html`, `assets/` — kitobni o'qiydigan sayt: mundarija, tun/kunduz,
   test savollari, XP va daraja, offline o'qish
 - `profil.html` — profil sahifasi (Supabase bilan sinxronlash ixtiyoriy)
-- `exportlar/z-kod.pdf` — kitobning tayyor PDF nusxasi (108 sahifa)
+- `exportlar/z-kod.pdf` — kitobning tayyor PDF nusxasi (113 sahifa)
 - `kunliklar/` — har kuni avtomatik qo'shiladigan kichik loyihalar
 
 ## Yasash va tekshirish

@@ -166,4 +166,4 @@ AI mahsulotlarida "yaxshi prompt" dan ko'ra muhimroq narsa — **chegara**. Foyd
 ~ O'lchovsiz o'zgarish — tasodif.
 :::
 
-5-bo'lim tugadi. Oxirgi bo'lim — bu bilimni kasbga aylantirish.
+Keyingi bob — AI bilan birga kod yozish: qaysi vosita nima qiladi, promptni qanday tuzish kerak va AI kodini qanday tekshirish kerak.

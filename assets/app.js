@@ -173,10 +173,11 @@
 
     var h = '';
     h += '<section class="qahramon"><div class="qahramon__fon" aria-hidden="true"></div>';
+    h += '<div class="qahramon__ichki"><div class="qahramon__yozuv">';
     h += '<span class="qahramon__belgi">O\'zbek tilida · bepul</span>';
     h += '<h1>Telefon sehrini<em>o\'zing yoz.</em></h1>';
     h += '<p class="qahramon__matn">Z avlod uchun dasturlash kitobi: noldan boshlab, ishlaydigan loyihalargacha. ' +
-      'Har bob — 15 daqiqa, har kod — tekshirilgan.</p>';
+      'Har bob — 15–30 daqiqa, har kod — tekshirilgan.</p>';
     h += '<div class="tugmalar">';
     h += '<a class="tugma tugma--asosiy" href="#/bob/' + (oxirgi ? oxirgi.id : boblar[0].id) + '">' +
       (oxirgi ? 'Davom etish: ' + esc(qisqa(oxirgi.nom)) : 'Birinchi bobdan boshlash') + '</a>';
@@ -187,6 +188,11 @@
     h += '<div class="stat"><span class="stat__son">' + KITOB.bolimlar.length + '</span><span class="stat__izoh">bo\'lim</span></div>';
     h += '<div class="stat"><span class="stat__son">' + daqiqa + ' daq</span><span class="stat__izoh">o\'qish vaqti</span></div>';
     h += '<div class="stat"><span class="stat__son">' + H.xp + '</span><span class="stat__izoh">XP to\'plangan</span></div>';
+    h += '</div></div>';
+    h += '<figure class="qahramon__muqova">' +
+      '<img src="assets/rasm/muqova.svg" width="595" height="842" ' +
+      'alt="Z-KOD kitobi muqovasi: to\'q fonda yashil sarlavha, kod oynasi, bob va savol raqamlari">' +
+      '<figcaption>Kitob muqovasi · PDF va sayt bir xil</figcaption></figure>';
     h += '</div></section>';
 
     KITOB.bolimlar.forEach(function (bl) {

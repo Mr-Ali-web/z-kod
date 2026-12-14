@@ -374,6 +374,35 @@ body {
   line-height: 1.6;
 }
 
+.qahramon__ichki { display: grid; gap: var(--s6); }
+
+.qahramon__muqova { margin: 0; }
+
+.qahramon__muqova img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.qahramon__muqova figcaption {
+  margin-top: var(--s2);
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+@media (min-width: 900px) {
+  .qahramon__ichki {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: var(--s7);
+  }
+  .qahramon__muqova { justify-self: end; }
+}
+
 .tugmalar { display: flex; flex-wrap: wrap; gap: var(--s3); }
 
 .tugma {

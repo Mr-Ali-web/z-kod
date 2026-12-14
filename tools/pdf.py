@@ -22,6 +22,14 @@ ENI = A4W - CHAP - ONG
 SIYOH = (0.08, 0.10, 0.09)
 XIRA = (0.42, 0.45, 0.43)
 YASHIL = (0.07, 0.42, 0.29)
+
+# Muqova palitrasi — to'q fon, yorqin yashil aktsent
+TUN = (0.043, 0.055, 0.047)
+TUN_KARTA = (0.075, 0.095, 0.080)
+TUN_CHIZIQ = (0.15, 0.20, 0.16)
+YORQIN = (0.26, 0.88, 0.55)
+MUQOVA_MATN = (0.80, 0.85, 0.82)
+MUQOVA_XIRA = (0.47, 0.53, 0.49)
 KOD_FON = (0.955, 0.952, 0.937)
 ESLATMA_FON = (0.965, 0.965, 0.945)
 
@@ -398,12 +406,34 @@ def bob_oqi(yol):
 
 # ------------------------------------------------------------------ PDF yozish
 
+K = 0.5522847498  # aylana uchun bezier koeffitsiyenti
+
+
+def yumaloq_yol(x, y, w, h, r):
+    """Yumaloq to'rtburchak yo'li (PDF operatorlari satri)."""
+    k = K * r
+    x1, y1 = x + w, y + h
+    return (
+        '%.2f %.2f m ' % (x + r, y) +
+        '%.2f %.2f l ' % (x1 - r, y) +
+        '%.2f %.2f %.2f %.2f %.2f %.2f c ' % (x1 - r + k, y, x1, y + r - k, x1, y + r) +
+        '%.2f %.2f l ' % (x1, y1 - r) +
+        '%.2f %.2f %.2f %.2f %.2f %.2f c ' % (x1, y1 - r + k, x1 - r + k, y1, x1 - r, y1) +
+        '%.2f %.2f l ' % (x + r, y1) +
+        '%.2f %.2f %.2f %.2f %.2f %.2f c ' % (x + r - k, y1, x, y1 - r + k, x, y1 - r) +
+        '%.2f %.2f l ' % (x, y + r) +
+        '%.2f %.2f %.2f %.2f %.2f %.2f c ' % (x, y + r - k, x + r - k, y, x + r, y) +
+        'h'
+    )
+
+
 class Hujjat:
     def __init__(self):
         self.sahifalar = []
         self.ops = []
         self.y = A4H - TEP
         self.bob = ''
+        self.raqam = True
 
     # --- past daraja
     def op(self, s):
@@ -424,17 +454,51 @@ class Hujjat:
         self.op('%.2f w %.2f %.2f m %.2f %.2f l S' % (qalin, x1, y1, x2, y2))
         self.op('Q')
 
-    def matn(self, x, y, r, size, rang=SIYOH):
+    def matn(self, x, y, r, size, rang=SIYOH, oraliq=0):
         for matn, font in r:
             if not matn:
                 continue
             self.op('BT')
             self.rang(rang, 'rg')
             self.op('/%s %.2f Tf' % (font, size))
+            self.op('%.3f Tc' % oraliq)
             self.op('1 0 0 1 %.2f %.2f Tm' % (x, y))
             self.op('(%s) Tj' % escap(matn))
             self.op('ET')
-            x += kenglik(matn, font, size)
+            x += kenglik(matn, font, size) + (oraliq * len(matn) if oraliq else 0)
+
+    def matn_keng(self, r, size, oraliq=0):
+        return sum(kenglik(m, f, size) for m, f in r) + (oraliq * sum(len(m) for m, f in r) if oraliq else 0)
+
+    def matn_ong(self, xong, y, r, size, rang=SIYOH, oraliq=0):
+        self.matn(xong - self.matn_keng(r, size, oraliq), y, r, size, rang, oraliq)
+
+    def matn_markaz(self, x, y, r, size, rang=SIYOH, oraliq=0):
+        self.matn(x - self.matn_keng(r, size, oraliq) / 2, y, r, size, rang, oraliq)
+
+    def yumaloq(self, x, y, w, h, r, c, chiz=None, qalin=0.8):
+        self.op('q')
+        self.op(yumaloq_yol(x, y, w, h, r))
+        if c:
+            self.rang(c, 'rg')
+            self.op('f')
+        if chiz:
+            self.op(yumaloq_yol(x, y, w, h, r))
+            self.rang(chiz, 'RG')
+            self.op('%.2f w S' % qalin)
+        self.op('Q')
+
+    def ramka(self, x, y, w, h, c, qalin=0.8):
+        self.op('q')
+        self.rang(c, 'RG')
+        self.op('%.2f w %.2f %.2f %.2f %.2f re S' % (qalin, x, y, w, h))
+        self.op('Q')
+
+    def aylana(self, cx, cy, r, c):
+        self.op('q')
+        self.rang(c, 'rg')
+        self.op(yumaloq_yol(cx - r, cy - r, 2 * r, 2 * r, r) + ' f')
+        self.op('Q')
 
     def rasm(self, nom, x, y, w, h):
         self.op('q %.2f 0 0 %.2f %.2f %.2f cm /%s Do Q' % (w, h, x, y, nom))
@@ -454,10 +518,11 @@ class Hujjat:
 
     def sahifa_yop(self):
         n = len(self.sahifalar) + 1
-        self.op('BT')
-        self.rang(XIRA, 'rg')
-        self.op('/F1 8.5 Tf 1 0 0 1 %.2f %.2f Tm (%d) Tj' % (A4W / 2 - 4, 36, n))
-        self.op('ET')
+        if self.raqam:
+            self.op('BT')
+            self.rang(XIRA, 'rg')
+            self.op('/F1 8.5 Tf 1 0 0 1 %.2f %.2f Tm (%d) Tj' % (A4W / 2 - 4, 36, n))
+            self.op('ET')
         self.sahifalar.append('\n'.join(self.ops))
         self.ops = []
 
@@ -759,33 +824,178 @@ def rasm_qosh(d, yol, data, w, h, kanal):
 
 # ------------------------------------------------------------------ yig'ish
 
+def muqova(d, boblar):
+    """Old muqova: to'q fon, kod oynasi, sarlavha, raqamlar, muallif."""
+    d.raqam = False
+    soz = sum(x['soz'] for x in boblar)
+    savol = sum(len([1 for x in b['bloklar'] if x['t'] == 'test'
+                     for _ in x['savollar']]) for b in boblar)
+    bolimlar = []
+    for b in boblar:
+        if b['meta'].get('bolim') not in bolimlar:
+            bolimlar.append(b['meta'].get('bolim'))
+
+    d.tort(0, 0, A4W, A4H, TUN)
+    d.ramka(24, 24, A4W - 48, A4H - 48, TUN_CHIZIQ, 1)
+
+    # tepa qator
+    d.matn_ong(A4W - CHAP, A4H - 62, [('2026 · 1-NASHR', 'F1')], 8.5, MUQOVA_XIRA, 1.4)
+
+    # kicker + sarlavha
+    d.matn(CHAP, 776, [('Z AVLOD UCHUN DASTURLASH', 'F2')], 9, MUQOVA_XIRA, 2.6)
+    olcham = 112
+    while d.matn_keng([('Z-KOD', 'F2')], olcham) > ENI - 6 and olcham > 40:
+        olcham -= 2
+    y = 674
+    x = CHAP
+    for qism, rang in (('Z', (1, 1, 1)), ('-', YORQIN), ('KOD', (1, 1, 1))):
+        d.matn(x, y, [(qism, 'F2')], olcham, rang)
+        x += kenglik(qism, 'F2', olcham)
+    d.tort(CHAP, 646, 118, 5, YORQIN)
+    d.matn(CHAP, 614, [('Noldan boshlab — ishlaydigan loyihalargacha.', 'F1')], 15.5, MUQOVA_MATN)
+
+    # kod oynasi
+    kx, ky, kw, kh = CHAP - 4, 430, ENI + 8, 158
+    d.yumaloq(kx, ky, kw, kh, 12, TUN_KARTA, TUN_CHIZIQ, 1)
+    for i, rang in enumerate(((0.86, 0.36, 0.32), (0.94, 0.74, 0.30), (0.36, 0.80, 0.45))):
+        d.aylana(kx + 20 + i * 14, ky + kh - 20, 3.4, rang)
+    d.matn_ong(kx + kw - 16, ky + kh - 23, [('python3', 'F3')], 8.5, MUQOVA_XIRA)
+    d.chiziq(kx, ky + kh - 36, kx + kw, ky + kh - 36, TUN_CHIZIQ, 0.8)
+
+    satrlar = [
+        ([('$ ', 'F2', YORQIN), ('python3 salom.py', 'F1', (1, 1, 1))], 11),
+        ([('ism = input("Ismingiz? ")', 'F1', (1, 1, 1))], 11),
+        ([('print("Salom,", ism)', 'F1', (1, 1, 1))], 11),
+        ([("Salom, Z-KOD o'quvchisi!", 'F1', MUQOVA_MATN)], 11),
+        ([('# %d bob — har biri ishlaydigan loyiha bilan' % len(boblar), 'F3', MUQOVA_XIRA)], 10.5),
+    ]
+    ty = ky + kh - 58
+    for bolaklar, olcham in satrlar:
+        x = kx + 20
+        for matn, font, rang in bolaklar:
+            d.matn(x, ty, [(matn, font)], olcham, rang)
+            x += kenglik(matn, font, olcham)
+        ty -= 18
+
+    # raqamlar
+    ustun = ENI / 4
+    raqamlar = [
+        ('%d' % len(boblar), 'BOB'),
+        ('%d' % len(bolimlar), "BO'LIM"),
+        ('%d' % savol, 'TEST SAVOLI'),
+        ('{:,}'.format(soz).replace(',', ' '), "SO'Z"),
+    ]
+    for i, (son, yorliq) in enumerate(raqamlar):
+        x = CHAP + i * ustun
+        d.matn(x, 362, [(son, 'F2')], 26, YORQIN)
+        d.matn(x, 344, [(yorliq, 'F1')], 8, MUQOVA_XIRA, 1.3)
+
+    # bo'limlar chiplari
+    nomlar = ['START', 'MANTIQ', 'VEB', 'XIZMAT', 'AI', 'KARYERA']
+    cx = CHAP
+    for nom in nomlar:
+        w = d.matn_keng([(nom, 'F2')], 8, 1.2) + 22
+        if cx + w > A4W - CHAP:
+            break
+        d.yumaloq(cx, 300, w, 21, 10.5, None, TUN_CHIZIQ, 0.8)
+        d.matn(cx + 11, 307, [(nom, 'F2')], 8, MUQOVA_MATN, 1.2)
+        cx += w + 7
+
+    # nima yasaysiz
+    d.matn(CHAP, 262, [('NIMA YASAYSIZ', 'F2')], 8.5, YORQIN, 2.2)
+    ishlar = [
+        ('Veb-sayt', 'portfolio va viktorina'),
+        ('Telegram bot', 'real foydalanuvchi bilan'),
+        ('AI yordamchi', 'API va prompt bilan'),
+    ]
+    for i, (nom, izoh) in enumerate(ishlar):
+        x = CHAP + i * (ENI / 3)
+        d.matn(x, 240, [(nom, 'F2')], 13, (1, 1, 1))
+        d.matn(x, 225, [(izoh, 'F1')], 9.5, MUQOVA_XIRA)
+
+    # qisqa tavsif
+    d.y = 196
+    d.orab_yoz([
+        ("Har bob: qisqa nazariya, ishlaydigan kod, 5 savollik test va bitta topshiriq. "
+         "Telefon ham yetadi — kompyuter shart emas.", 'F1'),
+    ], 10.5, 16, CHAP, ENI - 40, MUQOVA_MATN)
+
+    # pastki panel
+    d.tort(24, 24, A4W - 48, 80, TUN_KARTA)
+    d.tort(24, 103, A4W - 48, 1, TUN_CHIZIQ)
+    d.matn(CHAP, 76, [('Sarimsoqov Alixon', 'F2')], 14, (1, 1, 1))
+    d.matn(CHAP, 58, [("O'zbek tilida · bepul · ochiq kod", 'F1')], 8.5, MUQOVA_XIRA)
+    d.matn_ong(A4W - CHAP, 76, [('mr-ali-web.github.io/z-kod', 'F2')], 9, YORQIN)
+    d.matn_ong(A4W - CHAP, 58, [('GitHub Pages', 'F1')], 8.5, MUQOVA_XIRA)
+
+
+def orqa_muqova(d, boblar):
+    """Orqa muqova: kitob nima haqida, ichida nimalar bor."""
+    d.raqam = False
+    d.tort(0, 0, A4W, A4H, TUN)
+    d.ramka(24, 24, A4W - 48, A4H - 48, TUN_CHIZIQ, 1)
+
+    d.matn(CHAP, A4H - 108, [('ORQA MUQOVA', 'F2')], 9, YORQIN, 2.6)
+    d.matn(CHAP, A4H - 158, [("Kod — bugungi savodxonlik.", 'F2')], 29, (1, 1, 1))
+    d.matn(CHAP, A4H - 186, [("Bu kitob shuni isbotlaydi.", 'F1')], 15, MUQOVA_MATN)
+
+    d.y = A4H - 214
+    d.orab_yoz([
+        ("Bu kitob 21-asrda o'sayotgan avlod uchun yozilgan: darslik emas, mashq daftari. "
+         "Har bob qisqa nazariya bilan boshlanadi, bitta ishlaydigan kod bilan davom etadi "
+         "va test hamda topshiriq bilan tugaydi. Har bobning oxirida yozib ko'radigan loyiha "
+         "bor: Telegram bot, portfolio sahifa, o'yin, AI yordamchi.", 'F1'),
+        ("Noldan boshlaysiz: kompyuter qanday \u00ab o'ylaydi \u00bb, kod qanday yoziladi, xato "
+         "xabari nimani aytadi. Har bobda \u00ab Bilasizmi? \u00bb bloki va 5 savollik test bor — "
+         "shuning uchun o'qish zerikarli emas, o'yin kabi ketadi.", 'F1'),
+    ], 11, 17, CHAP, ENI, MUQOVA_MATN)
+
+    # ichida nima bor
+    y = d.y - 22
+    d.matn(CHAP, y, [('ICHIDA', 'F2')], 9, YORQIN, 2.4)
+    y -= 30
+    bandlar = [
+        ('01', 'START', "Kod nima, birinchi qator, xatolar, terminal"),
+        ('02', 'MANTIQ', "Sikl, ro'yxat, funksiya, lug'at, test"),
+        ('03', 'VEB', 'HTML, CSS, JavaScript, viktorina, portfolio'),
+        ('04', 'XIZMAT', 'API, JSON, Telegram bot, Git, deploy'),
+        ('05', 'AI', 'AI nima, prompt, AI API, AI yordamchi'),
+        ('06', 'KARYERA', "GitHub portfolio, yo'nalish, jamoa, 30 kun"),
+    ]
+    for raqam, nom, izoh in bandlar:
+        d.matn(CHAP, y, [(raqam, 'F2')], 11, YORQIN)
+        d.matn(CHAP + 34, y, [(nom, 'F2')], 11, (1, 1, 1))
+        d.matn(CHAP + 120, y, [(izoh, 'F1')], 10.5, MUQOVA_MATN)
+        d.chiziq(CHAP, y - 9, A4W - CHAP, y - 9, TUN_CHIZIQ, 0.6)
+        y -= 27
+
+    # iqtibos
+    d.matn(CHAP, y - 24, [('"Yozib ko\'rmasangiz, o\'rganmadingiz."', 'F3')], 13, YORQIN)
+    d.matn(CHAP, y - 44, [('— kitobning birinchi qoidasi', 'F1')], 9, MUQOVA_XIRA)
+
+    # muallif
+    d.chiziq(CHAP, 258, A4W - CHAP, 258, TUN_CHIZIQ, 0.6)
+    d.matn(CHAP, 236, [('MUALLIF', 'F2')], 8.5, YORQIN, 2.2)
+    d.matn(CHAP, 216, [('Sarimsoqov Alixon', 'F2')], 12, (1, 1, 1))
+    d.matn(CHAP, 200, [('Z avlodga kod yozishni o\'rgatadi: oddiy tilda, telefon bilan.', 'F1')],
+           9.5, MUQOVA_XIRA)
+
+    d.tort(24, 24, A4W - 48, 80, TUN_KARTA)
+    d.tort(24, 103, A4W - 48, 1, TUN_CHIZIQ)
+    d.matn(CHAP, 76, [("Bepul o'qing, bepul yuklab oling", 'F2')], 12, (1, 1, 1))
+    d.matn(CHAP, 58, [('Sayt, PDF va kodlar — hammasi bitta havolada', 'F1')], 8.5, MUQOVA_XIRA)
+    d.matn_ong(A4W - CHAP, 76, [('mr-ali-web.github.io/z-kod', 'F2')], 9, YORQIN)
+    d.matn_ong(A4W - CHAP, 58, [('2026', 'F1')], 8.5, MUQOVA_XIRA)
+
+
 def yasa(boblar, toc_sahifa):
     d = Hujjat()
     d.rasm_royxati = []
 
     # --- muqova
-    d.y = A4H - 200
-    d.matn(CHAP, d.y, [('Z-KOD', 'F2')], 86, YASHIL)
-    d.y -= 46
-    d.satr(CHAP, d.y, [('21-asr uchun dasturlash kitobi', 'F1')], 19, SIYOH, ENI)
-    d.y -= 34
-    d.chiziq(CHAP, d.y, CHAP + 90, d.y, YASHIL, 2.2)
-    d.y -= 26
-    d.orab_yoz([('Kod savodxonligi — bugungi savodxonlik. 30 bob, 150 savol, '
-                 'har bobda bitta amaliy loyiha.', 'F1')], 11.5, 18, CHAP, ENI, XIRA)
-    d.y -= 30
-    d.satr(CHAP, d.y, [('%d bob · %d bo\'lim · %d so\'z · %d test savoli'
-                        % (len(boblar), len(set(b['meta'].get('bolim', '') for b in boblar)),
-                           sum(x['soz'] for x in boblar),
-                           sum(len([1 for x in b['bloklar'] if x['t'] == 'test'
-                                    for _ in x['savollar']]) for b in boblar)), 'F1')],
-           10, XIRA, ENI)
-    d.y = 130
-    d.orab_yoz([('Bu kitob ikki narsani o\'rgatadi: kompyuterga buyruq berishni va '
-                 'o\'z fikrini kod orqali ifodalashni. Har bob oxirida test va topshiriq bor — '
-                 'o\'qib chiqishning o\'zi yetarli emas, yozib ko\'rish kerak.', 'F1')],
-               10, 15, CHAP, ENI, (0.30, 0.33, 0.31))
+    muqova(d, boblar)
     d.yangi_sahifa(sarlavha=False)
+    d.raqam = True
 
     # --- mundarija
     d.bob = 'Mundarija'
@@ -834,6 +1044,10 @@ def yasa(boblar, toc_sahifa):
         d.chiziq(CHAP, d.y, A4W - ONG, d.y, (0.82, 0.86, 0.83), 0.8)
         d.y -= 22
         chiz(d, b['bloklar'])
+    d.sahifa_yop()
+
+    d.yangi_sahifa(sarlavha=False)
+    orqa_muqova(d, boblar)
     d.sahifa_yop()
     return d
 
