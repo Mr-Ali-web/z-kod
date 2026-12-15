@@ -5,7 +5,8 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 
 | Sana | Loyiha | Til |
 |---|---|---|
+| 2026-12-15 | [Email tekshiruvchi](<2026-12-15-email-tekshir/>) | JavaScript (Node) |
 | 2026-12-14 | [Matn tartiblagich](<2026-12-14-kod-tartiblash/>) | JavaScript (Node) |
 | 2026-12-13 | [Parol generatori](<2026-12-13-parol-yasash/>) | JavaScript (Node) |
 
-Jami: 2 loyiha.
+Jami: 3 loyiha.
