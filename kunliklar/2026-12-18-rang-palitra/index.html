@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rang palitrasi</title>
+<style>
+  body { margin:0; font:16px/1.5 -apple-system, system-ui, sans-serif; background:#111; color:#eee; }
+  main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+  h1 { font-size:1.4rem; margin:0 0 .25rem; }
+  p { color:#999; margin:0 0 1.5rem; }
+  .qator { display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem; }
+  .rang { aspect-ratio:3/4; border-radius:10px; display:flex; align-items:flex-end;
+          justify-content:center; padding:.5rem; font-size:.75rem; font-family:ui-monospace,monospace; }
+</style></head>
+<body><main>
+  <h1>Rang palitrasi</h1>
+  <p>Asosiy rang: <b id="asos"></b></p>
+  <div class="qator" id="qator"></div>
+</main>
+<script>
+  const asos = [21, 122, 92];
+  document.getElementById('asos').textContent = 'rgb(' + asos.join(', ') + ')';
+  const qator = document.getElementById('qator');
+  for (let i = -2; i <= 2; i++) {
+    const rang = asos.map(v => Math.max(12, Math.min(240, v - i * 34)));
+    const div = document.createElement('div');
+    div.className = 'rang';
+    div.style.background = 'rgb(' + rang.join(',') + ')';
+    div.style.color = rang[0] + rang[1] + rang[2] > 380 ? '#111' : '#fff';
+    div.textContent = 'rgb(' + rang.join(',') + ')';
+    qator.appendChild(div);
+  }
+</script>
+</body></html>
