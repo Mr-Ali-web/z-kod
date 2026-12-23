@@ -5,6 +5,7 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 
 | Sana | Loyiha | Til |
 |---|---|---|
+| 2026-12-23 | [Tub sonlar elagi](<2026-12-23-tub-sonlar/>) | Python |
 | 2026-12-22 | [Matn statistikasi](<2026-12-22-matn-statistikasi/>) | Python |
 | 2026-12-21 | [Son topish o'yini](<2026-12-21-son-topish/>) | Python |
 | 2026-12-20 | [Kalit so'z izlagich](<2026-12-20-kalit-sozlar/>) | JavaScript (Node) |
@@ -16,4 +17,4 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 | 2026-12-14 | [Matn tartiblagich](<2026-12-14-kod-tartiblash/>) | JavaScript (Node) |
 | 2026-12-13 | [Parol generatori](<2026-12-13-parol-yasash/>) | JavaScript (Node) |
 
-Jami: 10 loyiha.
+Jami: 11 loyiha.
