@@ -5,6 +5,7 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 
 | Sana | Loyiha | Til |
 |---|---|---|
+| 2026-12-25 | [Parol generatori](<2026-12-25-parol-yasash/>) | JavaScript (Node) |
 | 2026-12-24 | [Fibonachchi: sekin va tez](<2026-12-24-fibonachchi/>) | Python |
 | 2026-12-23 | [Tub sonlar elagi](<2026-12-23-tub-sonlar/>) | Python |
 | 2026-12-22 | [Matn statistikasi](<2026-12-22-matn-statistikasi/>) | Python |
@@ -18,4 +19,4 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 | 2026-12-14 | [Matn tartiblagich](<2026-12-14-kod-tartiblash/>) | JavaScript (Node) |
 | 2026-12-13 | [Parol generatori](<2026-12-13-parol-yasash/>) | JavaScript (Node) |
 
-Jami: 12 loyiha.
+Jami: 13 loyiha.
