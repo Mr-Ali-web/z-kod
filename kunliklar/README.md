@@ -5,6 +5,7 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 
 | Sana | Loyiha | Til |
 |---|---|---|
+| 2026-12-29 | [Progress ko'rsatkichi](<2026-12-29-bosqichlar/>) | JavaScript (Node) |
 | 2026-12-28 | [CSV dan jadval](<2026-12-28-csv-jadval/>) | JavaScript (Node) |
 | 2026-12-27 | [Email tekshiruvchi](<2026-12-27-email-tekshir/>) | JavaScript (Node) |
 | 2026-12-26 | [Matn tartiblagich](<2026-12-26-kod-tartiblash/>) | JavaScript (Node) |
@@ -22,4 +23,4 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 | 2026-12-14 | [Matn tartiblagich](<2026-12-14-kod-tartiblash/>) | JavaScript (Node) |
 | 2026-12-13 | [Parol generatori](<2026-12-13-parol-yasash/>) | JavaScript (Node) |
 
-Jami: 16 loyiha.
+Jami: 17 loyiha.
