@@ -5,6 +5,7 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 
 | Sana | Loyiha | Til |
 |---|---|---|
+| 2027-01-01 | [Kalit so'z izlagich](<2027-01-01-kalit-sozlar/>) | JavaScript (Node) |
 | 2026-12-31 | [Taymer](<2026-12-31-taymer/>) | HTML |
 | 2026-12-30 | [Rang palitrasi](<2026-12-30-rang-palitra/>) | HTML |
 | 2026-12-29 | [Progress ko'rsatkichi](<2026-12-29-bosqichlar/>) | JavaScript (Node) |
@@ -25,4 +26,4 @@ avtomatik yasaydi — kompyuter o'chiq bo'lsa ham.
 | 2026-12-14 | [Matn tartiblagich](<2026-12-14-kod-tartiblash/>) | JavaScript (Node) |
 | 2026-12-13 | [Parol generatori](<2026-12-13-parol-yasash/>) | JavaScript (Node) |
 
-Jami: 19 loyiha.
+Jami: 20 loyiha.
